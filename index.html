@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORHP Component Kit</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ═══════════════════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════════════════ */
+:root {
+  /* Primary (navy) */
+  --p50:  #ecf1f9;
+  --p100: #9fbadf;
+  --p200: #5282c6;
+  --p300: #2c5186;
+  --p400: #1f395e;
+  --p500: #192f4d;
+  --p600: #13233a;
+  --p700: #0d1726;
+
+  /* Secondary (blue) */
+  --s50:  #edf3f7;
+  --s100: #dce7ef;
+  --s300: #83acc8;
+  --s400: #477ca1;
+  --s500: #2f526a;
+
+  /* Semantic */
+  --err100: #edd6d8;
+  --err500: #a4343a;
+  --err600: #832a2e;
+  --suc100: #dcedd6;
+  --suc500: #50a434;
+  --suc700: #30621f;
+  --war100: #fef9e3;
+  --war500: #cc8a00;
+  --war800: #8b6524;
+
+  /* Neutrals */
+  --n200: #fafafa;
+  --n300: #f2f3f2;
+  --n400: #e4e7e6;
+  --n500: #d7dad9;
+  --n600: #afb6b3;
+  --n700: #7a8581;
+  --n800: #49504d;
+  --n900: #313533;
+  --black: #111123;
+
+  /* Typography */
+  --ff: 'Figtree', sans-serif;
+  --fui: 'Plus Jakarta Sans', sans-serif;
+  --fmono: 'JetBrains Mono', monospace;
+
+  /* Layout */
+  --sidebar: 240px;
+  --topbar: 60px;
+  --content-max: 1080px;
+  --gap: 24px;
+  --section-gap: 80px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--ff);
+  background: #eaecf0;
+  color: var(--n900);
+  display: flex;
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   SIDEBAR
+═══════════════════════════════════════════════════════ */
+.sidebar {
+  width: var(--sidebar);
+  background: var(--p600);
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 200;
+  overflow-y: auto;
+}
+
+.sidebar-brand {
+  padding: 24px 24px 20px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.sidebar-brand-name {
+  font-family: var(--fui);
+  font-weight: 800;
+  font-size: 20px;
+  color: #fff;
+  letter-spacing: -.5px;
+}
+.sidebar-brand-sub {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--s300);
+  margin-top: 3px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.sidebar-nav { padding: 16px 0; flex: 1; }
+
+.nav-group-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: rgba(131, 172, 200, 0.6);
+  padding: 18px 24px 6px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 24px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,.55);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: color .12s, background .12s, border-color .12s;
+}
+.nav-link:hover {
+  color: #fff;
+  background: rgba(255,255,255,.05);
+}
+.nav-link.active {
+  color: #fff;
+  border-left-color: var(--s300);
+  background: rgba(255,255,255,.07);
+  font-weight: 600;
+}
+.nav-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .4;
+  flex-shrink: 0;
+}
+.nav-link.active .nav-dot { opacity: 1; background: var(--s300); }
+
+.sidebar-footer {
+  padding: 16px 24px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  font-size: 10px;
+  color: rgba(255,255,255,.25);
+  line-height: 1.6;
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   MAIN LAYOUT
+═══════════════════════════════════════════════════════ */
+.main {
+  margin-left: var(--sidebar);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  height: var(--topbar);
+  background: #fff;
+  border-bottom: 1px solid var(--n400);
+  display: flex;
+  align-items: center;
+  padding: 0 48px;
+  gap: 8px;
+  z-index: 100;
+  box-shadow: 0 1px 0 var(--n400), 0 2px 8px rgba(0,0,0,.04);
+}
+.topbar-crumb {
+  font-size: 12px;
+  color: var(--n600);
+  font-weight: 500;
+}
+.topbar-crumb-active {
+  font-size: 12px;
+  color: var(--p400);
+  font-weight: 700;
+}
+.topbar-sep { color: var(--n500); font-size: 12px; }
+.topbar-right { margin-left: auto; display: flex; gap: 8px; }
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+.sp-blue { background: var(--p50); color: var(--p400); border: 1px solid var(--p100); }
+.sp-green { background: var(--suc100); color: var(--suc700); border: 1px solid #b9dbae; }
+
+.content {
+  padding: 48px 48px 80px;
+  max-width: calc(var(--content-max) + 96px);
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   PAGE HEADER
+═══════════════════════════════════════════════════════ */
+.page-header {
+  margin-bottom: 56px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--n400);
+}
+.page-header h1 {
+  font-family: var(--fui);
+  font-weight: 800;
+  font-size: 30px;
+  color: var(--p400);
+  letter-spacing: -.6px;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+.page-header p {
+  font-size: 14px;
+  color: var(--n700);
+  line-height: 1.8;
+  max-width: 560px;
+}
+.page-header p strong { color: var(--p400); font-weight: 700; }
+
+.page-meta {
+  display: flex;
+  gap: 24px;
+  margin-top: 20px;
+}
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.meta-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--n600);
+}
+.meta-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--p400);
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   SECTION HEADER
+═══════════════════════════════════════════════════════ */
+.section {
+  margin-bottom: var(--section-gap);
+  scroll-margin-top: calc(var(--topbar) + 24px);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.section-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px; height: 28px;
+  background: var(--p400);
+  color: #fff;
+  font-family: var(--fui);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.section-title {
+  font-family: var(--fui);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--p400);
+}
+.section-category {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--n700);
+  background: var(--n300);
+  padding: 3px 9px;
+  border-radius: 5px;
+  margin-left: 4px;
+}
+.section-desc {
+  font-size: 13px;
+  color: var(--n700);
+  line-height: 1.7;
+  margin-top: -16px;
+  margin-bottom: 28px;
+  padding-left: 40px;
+  max-width: 600px;
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   COMPONENT CARD  (white container per variant group)
+═══════════════════════════════════════════════════════ */
+.comp-grid {
+  display: grid;
+  gap: var(--gap);
+  margin-bottom: var(--gap);
+}
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-1 { grid-template-columns: 1fr; }
+
+.comp-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid var(--n400);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Card header band */
+.comp-card-head {
+  padding: 14px 20px 12px;
+  border-bottom: 1px solid var(--n300);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.comp-card-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: var(--n700);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.comp-card-title::before {
+  content: '';
+  display: block;
+  width: 3px;
+  height: 13px;
+  background: var(--p300);
+  border-radius: 2px;
+}
+
+/* Card preview area */
+.comp-card-preview {
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  background: #fdfdfd;
+}
+.comp-card-preview.row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Token annotation strip at bottom */
+.comp-card-tokens {
+  padding: 12px 20px;
+  background: #f7f9fb;
+  border-top: 1px solid var(--n300);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.token-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--fmono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--s500);
+  line-height: 1.3;
+}
+.token-tag::before {
+  content: '→';
+  font-family: var(--ff);
+  font-size: 9px;
+  color: var(--n600);
+  flex-shrink: 0;
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   STATES TABLE  (replaces flat grid for states)
+═══════════════════════════════════════════════════════ */
+.states-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid var(--n400);
+  overflow: hidden;
+  margin-bottom: var(--gap);
+}
+.states-card-title {
+  padding: 14px 24px 12px;
+  border-bottom: 1px solid var(--n300);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: var(--n700);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.states-card-title::before {
+  content: '';
+  display: block;
+  width: 3px; height: 13px;
+  background: var(--s400);
+  border-radius: 2px;
+}
+
+.states-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.states-table thead th {
+  padding: 10px 20px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--p400);
+}
+.states-table thead th:first-child { width: 110px; }
+.states-table tbody tr {
+  border-bottom: 1px solid var(--n300);
+}
+.states-table tbody tr:last-child { border-bottom: none; }
+.states-table tbody tr:nth-child(even) { background: var(--n200); }
+.states-table tbody td {
+  padding: 14px 20px;
+  vertical-align: middle;
+}
+.state-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: var(--n700);
+}
+.state-token-cell {
+  font-family: var(--fmono);
+  font-size: 11px;
+  color: var(--s500);
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   TOKEN REFERENCE TABLE
+═══════════════════════════════════════════════════════ */
+.token-ref-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid var(--n400);
+  overflow: hidden;
+}
+.token-ref-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.token-ref-table thead th {
+  padding: 12px 20px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--p400);
+}
+.token-ref-table tbody tr {
+  border-bottom: 1px solid var(--n300);
+  transition: background .1s;
+}
+.token-ref-table tbody tr:last-child { border-bottom: none; }
+.token-ref-table tbody tr:nth-child(even) td { background: var(--n200); }
+.token-ref-table tbody tr:hover td { background: var(--p50); }
+.token-ref-table tbody td {
+  padding: 11px 20px;
+  vertical-align: middle;
+  font-size: 13px;
+  color: var(--n800);
+}
+.trt-name { font-family: var(--fmono); font-size: 11px; font-weight: 500; color: var(--s500); }
+.tier-badge {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+.tier-brand  { background: var(--p50);   color: var(--p400); }
+.tier-alias  { background: var(--s50);   color: var(--s500); }
+.tier-mapped { background: var(--suc100); color: var(--suc700); }
+.trt-swatch {
+  display: inline-block;
+  width: 14px; height: 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(0,0,0,.08);
+  vertical-align: middle;
+  margin-right: 7px;
+}
+.trt-val { font-family: var(--fmono); font-size: 11px; color: var(--n700); }
+
+
+/* ═══════════════════════════════════════════════════════
+   DARK PREVIEW WRAPPER
+═══════════════════════════════════════════════════════ */
+.dark-wrapper {
+  background: var(--p600);
+  border-radius: 16px;
+  padding: 36px 40px;
+  margin-bottom: var(--section-gap);
+}
+.dark-wrapper .section-title { color: rgba(255,255,255,.9); }
+.dark-wrapper .section-category { background: rgba(255,255,255,.1); color: rgba(255,255,255,.5); }
+.dark-wrapper .comp-card { background: var(--p500); border-color: var(--p400); }
+.dark-wrapper .comp-card-head { border-color: rgba(255,255,255,.08); }
+.dark-wrapper .comp-card-title { color: rgba(255,255,255,.5); }
+.dark-wrapper .comp-card-preview { background: rgba(0,0,0,.1); }
+.dark-wrapper .comp-card-tokens { background: rgba(0,0,0,.15); border-color: rgba(255,255,255,.06); }
+.dark-wrapper .token-tag { color: var(--s300); }
+.dark-wrapper .token-tag::before { color: rgba(255,255,255,.3); }
+
+
+/* ═══════════════════════════════════════════════════════
+   COMPONENT STYLES — BUTTONS
+═══════════════════════════════════════════════════════ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 8px;
+  font-family: var(--ff);
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: background .13s, box-shadow .13s, opacity .13s;
+  white-space: nowrap;
+  text-decoration: none;
+  line-height: 1;
+}
+.btn-sm { font-size: 12px; padding: 7px 14px; height: 32px; }
+.btn-md { font-size: 13px; padding: 9px 18px; height: 40px; }
+.btn-lg { font-size: 14px; padding: 11px 22px; height: 48px; }
+
+.btn-primary   { background: var(--p400); color: #fff; }
+.btn-secondary { background: transparent; color: var(--p400); border: 1.5px solid var(--p400); }
+.btn-ghost     { background: transparent; color: var(--p400); }
+.btn-destruct  { background: var(--err500); color: #fff; }
+
+/* Explicit states (for state table demos) */
+.s-hover   { background: var(--p500) !important; }
+.s-pressed { background: var(--p600) !important; }
+.s-focus   { background: var(--p400) !important; outline: 2px solid var(--p300); outline-offset: 2px; }
+.s-disabled { opacity: .4 !important; cursor: not-allowed !important; pointer-events: none; }
+
+.btn-icon-el {
+  width: 14px; height: 14px;
+  background: currentColor;
+  flex-shrink: 0;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 3l5 5H9.5v5h-3V8H3z' fill='currentColor'/%3E%3C/svg%3E") center/contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 3l5 5H9.5v5h-3V8H3z' fill='currentColor'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner {
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.3);
+  border-top-color: #fff;
+  animation: spin .7s linear infinite;
+  flex-shrink: 0;
+}
+.spinner-outline {
+  border-color: rgba(31,57,94,.2);
+  border-top-color: var(--p400);
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   COMPONENT STYLES — INPUTS
+═══════════════════════════════════════════════════════ */
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--n800);
+  line-height: 1.4;
+}
+.field-input {
+  height: 44px;
+  padding: 0 13px;
+  border-radius: 8px;
+  border: 1.5px solid var(--n400);
+  background: #fff;
+  font-family: var(--ff);
+  font-size: 14px;
+  color: var(--n900);
+  outline: none;
+  transition: border-color .13s, box-shadow .13s;
+  width: 100%;
+}
+.field-input::placeholder { color: var(--n600); }
+.field-input:focus,
+.field-input.is-focused   { border-color: var(--p400); box-shadow: 0 0 0 3px var(--p50); }
+.field-input.is-error     { border-color: var(--err500); }
+.field-input.is-error:focus { box-shadow: 0 0 0 3px var(--err100); }
+.field-input.is-disabled  { opacity: .4; cursor: not-allowed; background: var(--n300); }
+.field-helper { font-size: 11px; color: var(--n700); }
+.field-helper.is-error    { color: var(--err500); }
+textarea.field-input { height: auto; min-height: 84px; padding: 11px 13px; resize: vertical; }
+
+
+/* ═══════════════════════════════════════════════════════
+   COMPONENT STYLES — BADGES
+═══════════════════════════════════════════════════════ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1;
+  padding: 4px 9px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.badge-pill { border-radius: 999px; }
+.badge-sm { font-size: 10px; padding: 2px 7px; }
+.badge-lg { font-size: 12px; padding: 5px 11px; }
+
+.badge-primary   { background: var(--p400);   color: #fff; }
+.badge-secondary { background: var(--s400);   color: #fff; }
+.badge-success   { background: var(--suc500); color: #fff; }
+.badge-error     { background: var(--err500); color: #fff; }
+.badge-warning   { background: var(--war500); color: #fff; }
+.badge-neutral   { background: var(--n700);   color: #fff; }
+
+.badge-primary-s { background: var(--p50);    color: var(--p400); }
+.badge-success-s { background: var(--suc100); color: var(--suc700); }
+.badge-error-s   { background: var(--err100); color: var(--err500); }
+.badge-warning-s { background: var(--war100); color: var(--war800); }
+
+.badge-primary-o { background: transparent; color: var(--p400);   border: 1.5px solid var(--p400); }
+.badge-error-o   { background: transparent; color: var(--err500); border: 1.5px solid var(--err500); }
+
+
+/* ═══════════════════════════════════════════════════════
+   COMPONENT STYLES — CHIPS
+═══════════════════════════════════════════════════════ */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  border: 1.5px solid var(--n400);
+  background: #fff;
+  color: var(--n800);
+  transition: all .12s;
+}
+.chip:hover { border-color: var(--p400); color: var(--p400); }
+.chip.selected { background: var(--p400); border-color: var(--p400); color: #fff; }
+.chip.disabled { opacity: .4; cursor: not-allowed; pointer-events: none; }
+.chip-x {
+  width: 13px; height: 13px;
+  background: currentColor;
+  opacity: .65;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 2l10 10M12 2L2 12' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 2l10 10M12 2L2 12' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   COMPONENT STYLES — CARDS
+═══════════════════════════════════════════════════════ */
+.ui-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 22px;
+  width: 100%;
+}
+.ui-card.elevated { box-shadow: 4px 4px 12px rgba(110,110,134,.1); }
+.ui-card.outlined { border: 1.5px solid var(--n400); }
+.ui-card.interactive {
+  border: 1.5px solid var(--n400);
+  cursor: pointer;
+  transition: border-color .13s, background .13s;
+}
+.ui-card.interactive:hover { background: var(--p50); border-color: var(--p300); }
+.ui-card.selected { border: 2px solid var(--p400); background: var(--p50); }
+
+.card-media {
+  height: 90px;
+  background: var(--p50);
+  border-radius: 8px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--n600);
+  font-size: 12px;
+}
+.card-title {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--p400);
+  margin-bottom: 6px;
+}
+.card-body-text {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--n800);
+  margin-bottom: 14px;
+}
+.card-footer-strip {
+  padding-top: 12px;
+  border-top: 1px solid var(--n400);
+  font-size: 11px;
+  color: var(--n700);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   COMPONENT STYLES — ALERTS
+═══════════════════════════════════════════════════════ */
+.alert {
+  display: flex;
+  gap: 13px;
+  padding: 16px;
+  border-radius: 8px;
+  border-left: 4px solid;
+  position: relative;
+}
+.alert-ico {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+  margin-top: 1px;
+}
+.alert-body { flex: 1; }
+.alert-title { font-size: 13px; font-weight: 700; line-height: 20px; margin-bottom: 3px; }
+.alert-desc  { font-size: 12px; line-height: 18px; color: var(--n800); }
+.alert-close {
+  position: absolute; top: 10px; right: 10px;
+  background: none; border: none;
+  cursor: pointer; color: var(--n600);
+  font-size: 16px; line-height: 1; padding: 2px;
+}
+
+.alert-info    { background: var(--s50);    border-color: var(--s400); }
+.alert-info    .alert-ico   { background: var(--s400); }
+.alert-info    .alert-title { color: var(--s500); }
+
+.alert-success { background: var(--suc100); border-color: var(--suc500); }
+.alert-success .alert-ico   { background: var(--suc500); }
+.alert-success .alert-title { color: var(--suc700); }
+
+.alert-warning { background: var(--war100); border-color: var(--war500); }
+.alert-warning .alert-ico   { background: var(--war500); }
+.alert-warning .alert-title { color: var(--war800); }
+
+.alert-error   { background: var(--err100); border-color: var(--err500); }
+.alert-error   .alert-ico   { background: var(--err500); }
+.alert-error   .alert-title { color: var(--err500); }
+
+/* ═══════ UTILITIES ═══════ */
+.gap-8  { gap: 8px; }
+.gap-10 { gap: 10px; }
+.flex-col { display: flex; flex-direction: column; }
+.flex-row { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; }
+.w-full { width: 100%; }
+.divider { height: 1px; background: var(--n400); margin: 14px 0; }
+</style>
+</head>
+<body>
+
+<!-- ╔══════════════════════════════════════
+     SIDEBAR
+═══════════════════════════════════════╗ -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="sidebar-brand-name">ORHP</div>
+    <div class="sidebar-brand-sub">Component Kit</div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-group-label">Foundations</div>
+    <a class="nav-link" href="#token-ref"><span class="nav-dot"></span>Token Reference</a>
+
+    <div class="nav-group-label">Components</div>
+    <a class="nav-link active" href="#sec-buttons"><span class="nav-dot"></span>Buttons</a>
+    <a class="nav-link" href="#sec-inputs"><span class="nav-dot"></span>Inputs</a>
+    <a class="nav-link" href="#sec-badges"><span class="nav-dot"></span>Badges</a>
+    <a class="nav-link" href="#sec-chips"><span class="nav-dot"></span>Chips</a>
+    <a class="nav-link" href="#sec-cards"><span class="nav-dot"></span>Cards</a>
+    <a class="nav-link" href="#sec-alerts"><span class="nav-dot"></span>Alerts</a>
+    <a class="nav-link" href="#sec-dark"><span class="nav-dot"></span>Dark Theme</a>
+  </nav>
+
+  <div class="sidebar-footer">
+    Apply token variables in Figma after<br>importing tokens.json
+  </div>
+</aside>
+
+
+<!-- ╔══════════════════════════════════════
+     MAIN
+═══════════════════════════════════════╗ -->
+<div class="main">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <span class="topbar-crumb">Design System</span>
+    <span class="topbar-sep">›</span>
+    <span class="topbar-crumb-active">Component Kit</span>
+    <div class="topbar-right">
+      <span class="status-pill sp-blue">6 components</span>
+      <span class="status-pill sp-green">● Token-ready</span>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <h1>Component Kit</h1>
+      <p>All components use hardcoded values that match your ORHP token system. After importing your <strong>tokens.json</strong> into Figma, select each layer and apply the <strong>token variable</strong> shown in the annotation strip at the bottom of each card.</p>
+      <div class="page-meta">
+        <div class="meta-item"><div class="meta-label">Font</div><div class="meta-value">Figtree</div></div>
+        <div class="meta-item"><div class="meta-label">UI Font</div><div class="meta-value">Plus Jakarta Sans</div></div>
+        <div class="meta-item"><div class="meta-label">Disabled opacity</div><div class="meta-value">0.4</div></div>
+        <div class="meta-item"><div class="meta-label">Radius scale</div><div class="meta-value">4 · 8 · 12 · 16px</div></div>
+        <div class="meta-item"><div class="meta-label">Spacing</div><div class="meta-value">4px grid</div></div>
+      </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         1 · BUTTONS
+    ═══════════════════════════════════════ -->
+    <section class="section" id="sec-buttons">
+      <div class="section-header">
+        <div class="section-number">1</div>
+        <div class="section-title">Buttons</div>
+        <div class="section-category">Interactive</div>
+      </div>
+      <p class="section-desc">Four types × three sizes. Hover (+100 step), Pressed (+200 step), disabled at 0.4 opacity. Focus ring is 2px with 2px offset.</p>
+
+      <!-- Type variants -->
+      <div class="comp-grid grid-4">
+
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Primary</div></div>
+          <div class="comp-card-preview flex-col">
+            <button class="btn btn-primary btn-lg">Large</button>
+            <button class="btn btn-primary btn-md">Medium</button>
+            <button class="btn btn-primary btn-sm">Small</button>
+          </div>
+          <div class="comp-card-tokens">
+            <span class="token-tag">surface/primary/default/light</span>
+            <span class="token-tag">text/on-color/light</span>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Secondary</div></div>
+          <div class="comp-card-preview flex-col">
+            <button class="btn btn-secondary btn-lg">Large</button>
+            <button class="btn btn-secondary btn-md">Medium</button>
+            <button class="btn btn-secondary btn-sm">Small</button>
+          </div>
+          <div class="comp-card-tokens">
+            <span class="token-tag">border/primary/default/light</span>
+            <span class="token-tag">text/primary/default/light</span>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Ghost</div></div>
+          <div class="comp-card-preview flex-col">
+            <button class="btn btn-ghost btn-lg">Large</button>
+            <button class="btn btn-ghost btn-md">Medium</button>
+            <button class="btn btn-ghost btn-sm">Small</button>
+          </div>
+          <div class="comp-card-tokens">
+            <span class="token-tag">text/primary/default/light</span>
+            <span class="token-tag">surface/primary/subtle/light (hover)</span>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Destructive</div></div>
+          <div class="comp-card-preview flex-col">
+            <button class="btn btn-destruct btn-lg">Delete</button>
+            <button class="btn btn-destruct btn-md">Delete</button>
+            <button class="btn btn-destruct btn-sm">Delete</button>
+          </div>
+          <div class="comp-card-tokens">
+            <span class="token-tag">surface/error/default/light</span>
+            <span class="token-tag">text/on-color/light</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- States table -->
+      <div class="states-card">
+        <div class="states-card-title">Interaction States — Primary &amp; Secondary</div>
+        <table class="states-table">
+          <thead>
+            <tr>
+              <th>State</th>
+              <th>Primary</th>
+              <th>Secondary</th>
+              <th>Token applied</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="state-label">Default</span></td>
+              <td><button class="btn btn-primary btn-sm">Button</button></td>
+              <td><button class="btn btn-secondary btn-sm">Button</button></td>
+              <td><span class="state-token-cell">surface/primary/default/light</span></td>
+            </tr>
+            <tr>
+              <td><span class="state-label">Hover</span></td>
+              <td><button class="btn btn-primary btn-sm s-hover">Button</button></td>
+              <td><button class="btn btn-secondary btn-sm" style="background:var(--p50)">Button</button></td>
+              <td><span class="state-token-cell">surface/primary/hover/light</span></td>
+            </tr>
+            <tr>
+              <td><span class="state-label">Pressed</span></td>
+              <td><button class="btn btn-primary btn-sm s-pressed">Button</button></td>
+              <td><button class="btn btn-secondary btn-sm" style="background:var(--p100)">Button</button></td>
+              <td><span class="state-token-cell">surface/primary/pressed/light</span></td>
+            </tr>
+            <tr>
+              <td><span class="state-label">Focus</span></td>
+              <td><button class="btn btn-primary btn-sm s-focus">Button</button></td>
+              <td><button class="btn btn-secondary btn-sm s-focus">Button</button></td>
+              <td><span class="state-token-cell">border/primary/focus/light · 2px · offset 2px</span></td>
+            </tr>
+            <tr>
+              <td><span class="state-label">Disabled</span></td>
+              <td><button class="btn btn-primary btn-sm s-disabled">Button</button></td>
+              <td><button class="btn btn-secondary btn-sm s-disabled">Button</button></td>
+              <td><span class="state-token-cell">opacity/disabled → 0.4</span></td>
+            </tr>
+            <tr>
+              <td><span class="state-label">Loading</span></td>
+              <td><button class="btn btn-primary btn-sm"><span class="spinner"></span>Loading</button></td>
+              <td><button class="btn btn-secondary btn-sm" style="opacity:.7"><span class="spinner spinner-outline"></span>Loading</button></td>
+              <td><span class="state-token-cell">spinner + opacity 0.7</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Icon variants -->
+      <div class="comp-grid grid-3">
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Icon Left</div></div>
+          <div class="comp-card-preview flex-col">
+            <button class="btn btn-primary btn-md"><span class="btn-icon-el"></span>Upload File</button>
+            <button class="btn btn-secondary btn-md"><span class="btn-icon-el" style="color:var(--p400)"></span>Upload File</button>
+          </div>
+          <div class="comp-card-tokens"><span class="token-tag">icon/on-color/light (primary) · icon/primary/default/light (secondary)</span></div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Icon Only</div></div>
+          <div class="comp-card-preview flex-row gap-8">
+            <button class="btn btn-primary btn-md" style="width:40px;padding:0"><span class="btn-icon-el"></span></button>
+            <button class="btn btn-secondary btn-md" style="width:40px;padding:0"><span class="btn-icon-el" style="color:var(--p400)"></span></button>
+            <button class="btn btn-ghost btn-md" style="width:40px;padding:0"><span class="btn-icon-el" style="color:var(--p400)"></span></button>
+            <button class="btn btn-destruct btn-md" style="width:40px;padding:0"><span class="btn-icon-el"></span></button>
+          </div>
+          <div class="comp-card-tokens"><span class="token-tag">Minimum touch target: 40×40px</span></div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Full Width</div></div>
+          <div class="comp-card-preview flex-col">
+            <button class="btn btn-primary btn-md w-full">Full Width Primary</button>
+            <button class="btn btn-secondary btn-md w-full">Full Width Secondary</button>
+          </div>
+          <div class="comp-card-tokens"><span class="token-tag">width: 100% of parent container</span></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════
+         2 · INPUTS
+    ═══════════════════════════════════════ -->
+    <section class="section" id="sec-inputs">
+      <div class="section-header">
+        <div class="section-number">2</div>
+        <div class="section-title">Inputs</div>
+        <div class="section-category">Form</div>
+      </div>
+      <p class="section-desc">Height 44px (medium). Focus ring 3px using primary/50 glow. Error border uses error token, not just red color.</p>
+
+      <div class="comp-grid grid-3">
+
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Default</div></div>
+          <div class="comp-card-preview">
+            <div class="field">
+              <label class="field-label">Label</label>
+              <input class="field-input" type="text" placeholder="Placeholder text…">
+              <span class="field-helper">Helper text goes here</span>
+            </div>
+          </div>
+          <div class="comp-card-tokens">
+            <span class="token-tag">border/neutral/default/light</span>
+            <span class="token-tag">text/placeholder/light</span>
+            <span class="token-tag">surface/background/light (fill)</span>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Focused</div></div>
+          <div class="comp-card-preview">
+            <div class="field">
+              <label class="field-label">Label</label>
+              <input class="field-input is-focused" type="text" value="Typed value">
+              <span class="field-helper">Helper text goes here</span>
+            </div>
+          </div>
+          <div class="comp-card-tokens">
+            <span class="token-tag">border/primary/focus/light</span>
+            <span class="token-tag">surface/primary/50 glow (3px)</span>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Error</div></div>
+          <div class="comp-card-preview">
+            <div class="field">
+              <label class="field-label" style="color:var(--err500)">Label</label>
+              <input class="field-input is-error" type="text" value="Invalid entry">
+              <span class="field-helper is-error">✕  This field has an error</span>
+            </div>
+          </div>
+          <div class="comp-card-tokens">
+            <span class="token-tag">border/error/default/light</span>
+            <span class="token-tag">text/error/default/light (helper)</span>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Disabled</div></div>
+          <div class="comp-card-preview">
+            <div class="field">
+              <label class="field-label" style="opacity:.4">Label</label>
+              <input class="field-input is-disabled" type="text" placeholder="Not editable" disabled>
+              <span class="field-helper" style="opacity:.4">Helper text</span>
+            </div>
+          </div>
+          <div class="comp-card-tokens">
+            <span class="token-tag">opacity/disabled → 0.4 (entire field)</span>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Textarea</div></div>
+          <div class="comp-card-preview">
+            <div class="field">
+              <label class="field-label">Label</label>
+              <textarea class="field-input" placeholder="Multi-line input…"></textarea>
+            </div>
+          </div>
+          <div class="comp-card-tokens">
+            <span class="token-tag">Same tokens as text input</span>
+            <span class="token-tag">min-height: 84px · resizable</span>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Search</div></div>
+          <div class="comp-card-preview">
+            <div class="field">
+              <label class="field-label">Search</label>
+              <div style="position:relative">
+                <input class="field-input" type="text" placeholder="Search…" style="padding-left:40px">
+                <span style="position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--n600);font-size:17px;line-height:1">⌕</span>
+              </div>
+            </div>
+          </div>
+          <div class="comp-card-tokens">
+            <span class="token-tag">icon/secondary/default/light (search icon)</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════
+         3 · BADGES
+    ═══════════════════════════════════════ -->
+    <section class="section" id="sec-badges">
+      <div class="section-header">
+        <div class="section-number">3</div>
+        <div class="section-title">Badges</div>
+        <div class="section-category">Display</div>
+      </div>
+      <p class="section-desc">Three styles (filled, subtle, outline) × six intents × three sizes. Pill shape is border-radius: 999px.</p>
+
+      <div class="comp-grid grid-3">
+
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Filled — All Intents</div></div>
+          <div class="comp-card-preview flex-row gap-8" style="flex-wrap:wrap">
+            <span class="badge badge-primary">Primary</span>
+            <span class="badge badge-secondary">Secondary</span>
+            <span class="badge badge-success">Success</span>
+            <span class="badge badge-error">Error</span>
+            <span class="badge badge-warning">Warning</span>
+            <span class="badge badge-neutral">Neutral</span>
+          </div>
+          <div class="comp-card-tokens">
+            <span class="token-tag">surface/[intent]/default/light</span>
+            <span class="token-tag">text/on-color/light</span>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Subtle — All Intents</div></div>
+          <div class="comp-card-preview flex-row gap-8" style="flex-wrap:wrap">
+            <span class="badge badge-primary-s">Primary</span>
+            <span class="badge badge-success-s">Success</span>
+            <span class="badge badge-error-s">Error</span>
+            <span class="badge badge-warning-s">Warning</span>
+          </div>
+          <div class="comp-card-tokens">
+            <span class="token-tag">surface/[intent]/subtle/light</span>
+            <span class="token-tag">text/[intent]/default/light</span>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Outline</div></div>
+          <div class="comp-card-preview flex-row gap-8">
+            <span class="badge badge-primary-o">Primary</span>
+            <span class="badge badge-error-o">Error</span>
+          </div>
+          <div class="comp-card-tokens">
+            <span class="token-tag">border/[intent]/default/light</span>
+            <span class="token-tag">text/[intent]/default/light</span>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Pill Shape</div></div>
+          <div class="comp-card-preview flex-row gap-8" style="flex-wrap:wrap">
+            <span class="badge badge-primary badge-pill">Active</span>
+            <span class="badge badge-success-s badge-pill">Completed</span>
+            <span class="badge badge-error-s badge-pill">Failed</span>
+            <span class="badge badge-warning-s badge-pill">Pending</span>
+          </div>
+          <div class="comp-card-tokens">
+            <span class="token-tag">border-radius: 999px</span>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Sizes</div></div>
+          <div class="comp-card-preview flex-row gap-10" style="align-items:center">
+            <span class="badge badge-primary badge-sm">Small</span>
+            <span class="badge badge-primary">Medium</span>
+            <span class="badge badge-primary badge-lg">Large</span>
+          </div>
+          <div class="comp-card-tokens">
+            <span class="token-tag">SM: 10px · MD: 11px · LG: 12px</span>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Status &amp; Count</div></div>
+          <div class="comp-card-preview flex-col gap-8">
+            <div class="flex-row gap-8">
+              <span class="badge badge-success-s badge-pill">● Live</span>
+              <span class="badge badge-warning-s badge-pill">● Pending</span>
+              <span class="badge badge-error-s badge-pill">● Offline</span>
+            </div>
+            <div class="flex-row gap-8">
+              <span class="badge badge-primary badge-pill">3</span>
+              <span class="badge badge-error badge-pill">12</span>
+              <span class="badge badge-neutral badge-pill">99+</span>
+            </div>
+          </div>
+          <div class="comp-card-tokens"><span class="token-tag">Count: pill + filled style</span></div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════
+         4 · CHIPS
+    ═══════════════════════════════════════ -->
+    <section class="section" id="sec-chips">
+      <div class="section-header">
+        <div class="section-number">4</div>
+        <div class="section-title">Chips</div>
+        <div class="section-category">Interactive</div>
+      </div>
+      <p class="section-desc">Filter chips for multi-select filtering. Input chips for tag/value entry with dismiss. Both use border-radius: 999px.</p>
+
+      <div class="comp-grid grid-2">
+
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Filter Chips</div></div>
+          <div class="comp-card-preview flex-row gap-8" style="flex-wrap:wrap">
+            <span class="chip">All</span>
+            <span class="chip selected">Active</span>
+            <span class="chip">Pending</span>
+            <span class="chip">Closed</span>
+            <span class="chip disabled">Disabled</span>
+          </div>
+          <div class="comp-card-tokens">
+            <span class="token-tag">default: border/neutral/default/light</span>
+            <span class="token-tag">selected: surface/primary/default/light</span>
+            <span class="token-tag">selected text: text/on-color/light</span>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Input Chips (Dismissible)</div></div>
+          <div class="comp-card-preview flex-row gap-8" style="flex-wrap:wrap">
+            <span class="chip selected">Marketing <span class="chip-x"></span></span>
+            <span class="chip selected">John Smith <span class="chip-x"></span></span>
+            <span class="chip selected">Q4 2025 <span class="chip-x"></span></span>
+            <span class="chip" style="border-style:dashed">+ Add tag</span>
+          </div>
+          <div class="comp-card-tokens">
+            <span class="token-tag">dismiss icon: icon/on-color/light</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════
+         5 · CARDS
+    ═══════════════════════════════════════ -->
+    <section class="section" id="sec-cards">
+      <div class="section-header">
+        <div class="section-number">5</div>
+        <div class="section-title">Cards</div>
+        <div class="section-category">Container</div>
+      </div>
+      <p class="section-desc">Border radius 12px across all variants. Elevated uses Shadow 02 (4,4,12 offset · rgba(110,110,134,0.08)).</p>
+
+      <div class="comp-grid grid-4">
+
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Elevated</div></div>
+          <div class="comp-card-preview">
+            <div class="ui-card elevated">
+              <div class="card-media">Media area</div>
+              <div class="card-title">Card Heading H5</div>
+              <div class="card-body-text">Supporting body text, P2 style. Describes the content.</div>
+              <div class="card-footer-strip">
+                <span>Caption</span>
+                <span class="badge badge-success-s badge-sm badge-pill">Active</span>
+              </div>
+            </div>
+          </div>
+          <div class="comp-card-tokens">
+            <span class="token-tag">shadow → Shadow 02</span>
+            <span class="token-tag">alias/foundation/white (bg)</span>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Outlined</div></div>
+          <div class="comp-card-preview">
+            <div class="ui-card outlined">
+              <div class="card-title">Card Heading H5</div>
+              <div class="card-body-text">Supporting body text, P2 style. Describes the content clearly.</div>
+              <div class="flex-row gap-8">
+                <button class="btn btn-primary btn-sm">Action</button>
+                <button class="btn btn-ghost btn-sm">Cancel</button>
+              </div>
+            </div>
+          </div>
+          <div class="comp-card-tokens">
+            <span class="token-tag">border/neutral/subtle/light</span>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Interactive</div></div>
+          <div class="comp-card-preview">
+            <div class="ui-card interactive">
+              <div class="card-title">Hover Me</div>
+              <div class="card-body-text">Hover to see primary subtle surface. Border updates on hover too.</div>
+            </div>
+          </div>
+          <div class="comp-card-tokens">
+            <span class="token-tag">hover bg: surface/primary/subtle/light</span>
+            <span class="token-tag">hover border: border/primary/hover/light</span>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Selected</div></div>
+          <div class="comp-card-preview">
+            <div class="ui-card selected">
+              <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+                <div class="card-title" style="margin:0">Selected Card</div>
+                <span class="badge badge-primary badge-sm">✓</span>
+              </div>
+              <div class="card-body-text">Selected state uses 2px primary border.</div>
+            </div>
+          </div>
+          <div class="comp-card-tokens">
+            <span class="token-tag">border/primary/default/light (2px)</span>
+            <span class="token-tag">surface/primary/subtle/light (bg)</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════
+         6 · ALERTS
+    ═══════════════════════════════════════ -->
+    <section class="section" id="sec-alerts">
+      <div class="section-header">
+        <div class="section-number">6</div>
+        <div class="section-title">Alerts</div>
+        <div class="section-category">Feedback</div>
+      </div>
+      <p class="section-desc">4px left-border accent. Each intent has its own surface/subtle background and matching border/text tokens.</p>
+
+      <!-- Alert previews -->
+      <div class="comp-card" style="margin-bottom:var(--gap)">
+        <div class="comp-card-head"><div class="comp-card-title">All Intents</div></div>
+        <div class="comp-card-preview flex-col" style="gap:12px;max-width:600px">
+          <div class="alert alert-info">
+            <div class="alert-ico">i</div>
+            <div class="alert-body">
+              <div class="alert-title">Information</div>
+              <div class="alert-desc">An informational message with supporting detail text.</div>
+            </div>
+            <button class="alert-close">×</button>
+          </div>
+          <div class="alert alert-success">
+            <div class="alert-ico">✓</div>
+            <div class="alert-body">
+              <div class="alert-title">Success</div>
+              <div class="alert-desc">The action was completed successfully.</div>
+            </div>
+            <button class="alert-close">×</button>
+          </div>
+          <div class="alert alert-warning">
+            <div class="alert-ico">!</div>
+            <div class="alert-body">
+              <div class="alert-title">Warning</div>
+              <div class="alert-desc">Please review before continuing. This action may have consequences.</div>
+            </div>
+            <button class="alert-close">×</button>
+          </div>
+          <div class="alert alert-error">
+            <div class="alert-ico">✕</div>
+            <div class="alert-body">
+              <div class="alert-title">Error</div>
+              <div class="alert-desc">Something went wrong. Please try again or contact support.</div>
+            </div>
+            <button class="alert-close">×</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Token map for alerts -->
+      <div class="states-card">
+        <div class="states-card-title">Token Map per Intent</div>
+        <table class="states-table">
+          <thead>
+            <tr><th>Intent</th><th>Background</th><th>Left border</th><th>Title text</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="state-label" style="color:var(--s500)">Information</span></td>
+              <td><span class="state-token-cell">surface/information/subtle/light</span></td>
+              <td><span class="state-token-cell">border/information/default/light</span></td>
+              <td><span class="state-token-cell">text/information/default/light</span></td>
+            </tr>
+            <tr>
+              <td><span class="state-label" style="color:var(--suc700)">Success</span></td>
+              <td><span class="state-token-cell">surface/success/subtle/light</span></td>
+              <td><span class="state-token-cell">border/success/default/light</span></td>
+              <td><span class="state-token-cell">text/success/default/light</span></td>
+            </tr>
+            <tr>
+              <td><span class="state-label" style="color:var(--war800)">Warning</span></td>
+              <td><span class="state-token-cell">surface/warning/subtle/light</span></td>
+              <td><span class="state-token-cell">border/warning/default/light</span></td>
+              <td><span class="state-token-cell">text/warning/default/light</span></td>
+            </tr>
+            <tr>
+              <td><span class="state-label" style="color:var(--err500)">Error</span></td>
+              <td><span class="state-token-cell">surface/error/subtle/light</span></td>
+              <td><span class="state-token-cell">border/error/default/light</span></td>
+              <td><span class="state-token-cell">text/error/default/light</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════
+         DARK THEME
+    ═══════════════════════════════════════ -->
+    <div class="dark-wrapper" id="sec-dark">
+      <div class="section-header">
+        <div class="section-number" style="background:var(--s400)">D</div>
+        <div class="section-title">Dark Theme</div>
+        <div class="section-category">Theme</div>
+      </div>
+      <p class="section-desc" style="color:rgba(255,255,255,.5);padding-left:40px;margin-top:-16px;margin-bottom:28px">Token values shift to /dark variants. Primary surfaces use lighter scale steps; text reverses.</p>
+
+      <div class="comp-grid grid-3">
+
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Buttons Dark</div></div>
+          <div class="comp-card-preview flex-col">
+            <button class="btn btn-md" style="background:var(--p100);color:var(--black)">Primary Dark</button>
+            <button class="btn btn-md" style="border:1.5px solid var(--p100);color:var(--p100);background:transparent">Secondary Dark</button>
+            <button class="btn btn-md" style="color:var(--p100);background:transparent">Ghost Dark</button>
+            <button class="btn btn-destruct btn-md">Destructive</button>
+          </div>
+          <div class="comp-card-tokens">
+            <span class="token-tag">surface/primary/default/dark</span>
+            <span class="token-tag">text/on-color/dark (→ #111123)</span>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Card Dark</div></div>
+          <div class="comp-card-preview">
+            <div style="background:var(--p400);border-radius:12px;padding:20px">
+              <div style="height:80px;background:var(--p300);border-radius:8px;margin-bottom:14px;display:flex;align-items:center;justify-content:center;color:var(--n600);font-size:12px">Media</div>
+              <div style="font-weight:700;font-size:16px;color:#fff;margin-bottom:6px">Card Heading</div>
+              <div style="font-size:13px;line-height:20px;color:var(--n400);margin-bottom:14px">Body text on dark surface using P2 style.</div>
+              <div style="padding-top:12px;border-top:1px solid var(--p300);font-size:11px;color:var(--n600);display:flex;justify-content:space-between;align-items:center">
+                <span>Caption</span>
+                <span class="badge badge-primary-s badge-sm">Tag</span>
+              </div>
+            </div>
+          </div>
+          <div class="comp-card-tokens">
+            <span class="token-tag">text/heading/dark → white</span>
+            <span class="token-tag">text/body/dark → neutral/400</span>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-card-head"><div class="comp-card-title">Badges &amp; Chips Dark</div></div>
+          <div class="comp-card-preview flex-col gap-10">
+            <div class="flex-row gap-8">
+              <span class="badge badge-pill" style="background:var(--p100);color:var(--black)">Primary</span>
+              <span class="badge badge-success">Success</span>
+              <span class="badge badge-error">Error</span>
+            </div>
+            <div class="flex-row gap-8">
+              <span class="chip" style="border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.7);background:transparent">Filter</span>
+              <span class="chip" style="background:var(--p100);border-color:var(--p100);color:var(--black)">Selected</span>
+            </div>
+          </div>
+          <div class="comp-card-tokens">
+            <span class="token-tag">surface/primary/default/dark → p100</span>
+            <span class="token-tag">text/on-color/dark → #111123</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         TOKEN REFERENCE TABLE
+    ═══════════════════════════════════════ -->
+    <section class="section" id="token-ref">
+      <div class="section-header">
+        <div class="section-number" style="background:var(--s400)">T</div>
+        <div class="section-title">Token Quick Reference</div>
+        <div class="section-category">Foundations</div>
+      </div>
+      <p class="section-desc">All tokens used across the component kit. Tier legend: <strong style="color:var(--p400)">Brand</strong> → raw values · <strong style="color:var(--s500)">Alias</strong> → semantic roles · <strong style="color:var(--suc700)">Mapped</strong> → component-level.</p>
+
+      <div class="token-ref-card">
+        <table class="token-ref-table">
+          <thead>
+            <tr>
+              <th style="width:34%">Layer / Property</th>
+              <th style="width:38%">Token Name</th>
+              <th style="width:12%">Tier</th>
+              <th>Resolved Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Button primary fill</td><td class="trt-name">surface/primary/default/light</td><td><span class="tier-badge tier-mapped">mapped</span></td><td><span class="trt-swatch" style="background:#1f395e"></span><span class="trt-val">#1f395e</span></td></tr>
+            <tr><td>Button primary hover</td><td class="trt-name">surface/primary/hover/light</td><td><span class="tier-badge tier-mapped">mapped</span></td><td><span class="trt-swatch" style="background:#192f4d"></span><span class="trt-val">#192f4d</span></td></tr>
+            <tr><td>Button primary pressed</td><td class="trt-name">surface/primary/pressed/light</td><td><span class="tier-badge tier-mapped">mapped</span></td><td><span class="trt-swatch" style="background:#13233a"></span><span class="trt-val">#13233a</span></td></tr>
+            <tr><td>Text on colored surfaces</td><td class="trt-name">text/on-color/light</td><td><span class="tier-badge tier-mapped">mapped</span></td><td><span class="trt-swatch" style="background:#fff;border:1px solid #e0e0e0"></span><span class="trt-val">#ffffff</span></td></tr>
+            <tr><td>Button secondary border</td><td class="trt-name">border/primary/default/light</td><td><span class="tier-badge tier-mapped">mapped</span></td><td><span class="trt-swatch" style="background:#1f395e"></span><span class="trt-val">#1f395e</span></td></tr>
+            <tr><td>Focus ring</td><td class="trt-name">border/primary/focus/light</td><td><span class="tier-badge tier-mapped">mapped</span></td><td><span class="trt-swatch" style="background:#2c5186"></span><span class="trt-val">#2c5186</span></td></tr>
+            <tr><td>Disabled opacity</td><td class="trt-name">opacity/disabled</td><td><span class="tier-badge tier-alias">alias</span></td><td><span class="trt-val">0.4</span></td></tr>
+            <tr><td>Input border (default)</td><td class="trt-name">border/neutral/default/light</td><td><span class="tier-badge tier-mapped">mapped</span></td><td><span class="trt-swatch" style="background:#e4e7e6"></span><span class="trt-val">#e4e7e6</span></td></tr>
+            <tr><td>Input border (error)</td><td class="trt-name">border/error/default/light</td><td><span class="tier-badge tier-mapped">mapped</span></td><td><span class="trt-swatch" style="background:#a4343a"></span><span class="trt-val">#a4343a</span></td></tr>
+            <tr><td>Placeholder text</td><td class="trt-name">text/placeholder/light</td><td><span class="tier-badge tier-mapped">mapped</span></td><td><span class="trt-swatch" style="background:#afb6b3"></span><span class="trt-val">#afb6b3</span></td></tr>
+            <tr><td>Body text</td><td class="trt-name">text/body/light</td><td><span class="tier-badge tier-mapped">mapped</span></td><td><span class="trt-swatch" style="background:#313533"></span><span class="trt-val">#313533</span></td></tr>
+            <tr><td>Heading text</td><td class="trt-name">text/heading/light</td><td><span class="tier-badge tier-mapped">mapped</span></td><td><span class="trt-swatch" style="background:#13233a"></span><span class="trt-val">#13233a</span></td></tr>
+            <tr><td>Page background</td><td class="trt-name">surface/background/light</td><td><span class="tier-badge tier-mapped">mapped</span></td><td><span class="trt-swatch" style="background:#fafafa;border:1px solid #e0e0e0"></span><span class="trt-val">#fafafa</span></td></tr>
+            <tr><td>Card border</td><td class="trt-name">border/neutral/subtle/light</td><td><span class="tier-badge tier-mapped">mapped</span></td><td><span class="trt-swatch" style="background:#f2f3f2;border:1px solid #e0e0e0"></span><span class="trt-val">#f2f3f2</span></td></tr>
+            <tr><td>Alert info background</td><td class="trt-name">surface/information/subtle/light</td><td><span class="tier-badge tier-mapped">mapped</span></td><td><span class="trt-swatch" style="background:#edf3f7"></span><span class="trt-val">#edf3f7</span></td></tr>
+            <tr><td>Alert error background</td><td class="trt-name">surface/error/subtle/light</td><td><span class="tier-badge tier-mapped">mapped</span></td><td><span class="trt-swatch" style="background:#edd6d8"></span><span class="trt-val">#edd6d8</span></td></tr>
+            <tr><td>Success badge fill</td><td class="trt-name">surface/success/default/light</td><td><span class="tier-badge tier-mapped">mapped</span></td><td><span class="trt-swatch" style="background:#50a434"></span><span class="trt-val">#50a434</span></td></tr>
+            <tr><td>Error badge fill</td><td class="trt-name">surface/error/default/light</td><td><span class="tier-badge tier-mapped">mapped</span></td><td><span class="trt-swatch" style="background:#a4343a"></span><span class="trt-val">#a4343a</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+
+<script>
+  // Sidebar active state follows scroll
+  const sections = document.querySelectorAll('[id]');
+  const links = document.querySelectorAll('.nav-link[href]');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const match = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+        if (match) match.classList.add('active');
+      }
+    });
+  }, { threshold: 0.2, rootMargin: '-64px 0px -40% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
